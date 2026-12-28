@@ -23,5 +23,6 @@ const documento = ruta => { const [c, id] = ruta.split('/'); return {
 /* La app del iPhone se queda abierta en segundo plano: al volver, busca si hay edición nueva. */
 const refrescar = async () => { if (document.visibilityState !== 'visible' || !reciente || Date.now() - cuando < 3e5) return; const antes = JSON.stringify(reciente.sistema); try { await cargar(); if (JSON.stringify(reciente.sistema) !== antes) { meses.clear(); oyentes.forEach(f => f()); } } catch {} };
 document.addEventListener('visibilitychange', refrescar);
+window.TM_WEB = true;
 window.claude = { use: async q => q === 'db' ? { collection: c => { if (!REC.includes(c)) throw new Error(c); return consulta(c); }, doc: documento } : null };
 }

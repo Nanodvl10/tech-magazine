@@ -3,45 +3,52 @@
 <head>
 <meta charset="utf-8">
 <title>Tech Magazine</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="Revista personal diaria de tecnología">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Tech Magazine">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="icon" type="image/png" href="icono-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-serif-display@5.3.1/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/index.css">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
-<header class="barra">
-  <div class="ancho">
-    <a class="logo" href="#portada" aria-label="Tech Magazine, ir a la portada">Tech <b>Magazine</b></a>
+<header class="tope" id="tope" data-modo="raiz">
+  <div class="tope-in">
+    <a class="ico volver" href="#portada" data-volver aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></svg></a>
+    <a class="marca" href="#portada">Tech Magazine</a>
     <nav class="principal" aria-label="Principal">
-      <a href="#portada">Portada</a><a href="#secciones">Secciones</a><a href="#empresas">Empresas</a><a href="#agenda">Lo que viene</a><a href="#archivo">Archivo</a><a href="#guardadas">Guardadas</a>
+      <a href="#portada">Portada</a><a href="#secciones">Secciones</a><a href="#empresas">Empresas</a><a href="#agenda">Agenda</a><a href="#guardadas">Guardadas</a><a href="#archivo">Ediciones</a>
     </nav>
-    <a class="icono" href="#buscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
-    <button class="icono" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
-    <a class="icono" href="#ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>
+    <span class="der">
+      <button class="ico" id="t-guardar" type="button" data-guardar="" aria-label="Guardar" aria-pressed="false" hidden><svg class="r" viewBox="0 0 24 24"><path d="M6.5 4h11v16L12 15.8 6.5 20z"/></svg></button>
+      <button class="ico" id="t-compartir" type="button" data-compartir="" aria-label="Compartir" hidden><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M5.5 12v8h13v-8"/></svg></button>
+      <a class="ico generales" href="#buscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+      <a class="ico generales" href="#ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle cx="15" cy="7.5" r="2.5"/><circle cx="9" cy="16.5" r="2.5"/></svg></a>
+    </span>
   </div>
+  <i class="avance" id="avance"></i>
 </header>
 <main id="contenido" tabindex="-1">
-  <div class="cargando" id="cargando">
-    <p>Abriendo la edición de hoy…</p>
-  </div>
+  <div class="cargando" id="cargando"><b>Tech Magazine</b><p>Abriendo la edición de hoy…</p></div>
 </main>
-<nav class="pestanas" aria-label="Secciones de la revista">
-  <a href="#portada"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Portada</a>
-  <a href="#secciones"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Secciones</a>
-  <a href="#empresas"><svg viewBox="0 0 24 24"><path d="M5 20V5h8v15M13 10h6v10M3 20h18M8 9h2M8 13h2"/></svg>Empresas</a>
-  <a href="#agenda"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></svg>Agenda</a>
-  <a href="#guardadas"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg>Guardadas</a>
+<nav class="bottomnav" id="nav" aria-label="Secciones de la revista"><span class="nav-ind"></span>
+  <button class="navitem" type="button" data-k="portada"><span class="ni-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15v15h-15zM4.5 12.5h15M8 16h5"/></svg></span><span class="ni-lb">Portada</span></button>
+  <button class="navitem" type="button" data-k="secciones"><span class="ni-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></svg></span><span class="ni-lb">Secciones</span></button>
+  <button class="navitem" type="button" data-k="empresas"><span class="ni-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h8v15M13 10h6v10M3 20h18M8 9h2M8 13h2"/></svg></span><span class="ni-lb">Empresas</span></button>
+  <button class="navitem" type="button" data-k="agenda"><span class="ni-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></svg></span><span class="ni-lb">Agenda</span></button>
+  <button class="navitem" type="button" data-k="guardadas"><span class="ni-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16L12 15.8 6.5 20z"/></svg></span><span class="ni-lb">Guardadas</span></button>
 </nav>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<dialog id="hoja" aria-label="Compartir"><div id="hoja-in"></div></dialog>
 <script src="datos.js"></script>
 <script src="app.js"></script>
 </body>
