@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tech Magazine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Revista personal diaria de tecnología">
+<meta name="apple-mobile-web-app-title" content="Tech Magazine">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <div class="ancho">
+    <a class="logo" href="#portada" aria-label="Tech Magazine, ir a la portada">Tech <b>Magazine</b></a>
+    <nav class="principal" aria-label="Principal">
+      <a href="#portada">Portada</a><a href="#secciones">Secciones</a><a href="#empresas">Empresas</a><a href="#agenda">Lo que viene</a><a href="#archivo">Archivo</a><a href="#guardadas">Guardadas</a>
+    </nav>
+    <a class="icono" href="#buscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+    <button class="icono" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
+    <a class="icono" href="#ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <div class="cargando" id="cargando">
+    <p>Abriendo la edición de hoy…</p>
+  </div>
+</main>
+<nav class="pestanas" aria-label="Secciones de la revista">
+  <a href="#portada"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Portada</a>
+  <a href="#secciones"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Secciones</a>
+  <a href="#empresas"><svg viewBox="0 0 24 24"><path d="M5 20V5h8v15M13 10h6v10M3 20h18M8 9h2M8 13h2"/></svg>Empresas</a>
+  <a href="#agenda"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></svg>Agenda</a>
+  <a href="#guardadas"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg>Guardadas</a>
+</nav>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
